@@ -12,16 +12,22 @@ for f in "$M"/notes/*.md; do
   b=$(basename "$f")
   case "$b" in
     命例*|占验*) continue ;;                      # 个人命盘与占验：永不上传
-    实战规律*|我的断法*|我的偏差*|案例复盘*) continue ;;  # 断法结论：不公开
-    规矩用户起断*|断法校准台账.md|自主学习报告.md|项目状态快照*) continue ;;  # 统计与内部状态
+    断法校准台账.md|自主学习报告.md|项目状态快照*) continue ;;  # 纯统计与内部状态（数字不放）
+    规矩用户起断*) continue ;;  # 内部口径说明
   esac
-  cp "$f" memory/notes/
+  case "$b" in
+    实战规律*|我的断法*|我的偏差*|案例复盘*)
+      # 结论可以放，数字要抹掉
+      grep -vE "折合命中|命中率|[0-9]+ ?例，折合|中 [0-9]+ ?· ?半 [0-9]+ ?· ?错 [0-9]+|\| [0-9]+ \| [0-9]+ \| [0-9]+ \|" "$f" > "memory/notes/$b"
+      ;;
+    *) cp "$f" memory/notes/ ;;
+  esac
 done
 rm -rf memory/notes/pending memory/notes/conflict memory/notes/contrib
 cp "$M/index.md" memory/index.md
 
 # 2. 索引同步剔除
-for d in 命例 占验 实战规律 我的断法 我的偏差 案例复盘 规矩用户起断 断法校准台账 自主学习报告 项目状态快照; do
+for d in 命例 占验 规矩用户起断 断法校准台账 自主学习报告 项目状态快照; do
   grep -v "$d" memory/index.md > memory/index.md.tmp && mv memory/index.md.tmp memory/index.md
 done
 
