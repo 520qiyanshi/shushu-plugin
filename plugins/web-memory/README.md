@@ -1,6 +1,6 @@
-# shushu-web · DSH 数术插件（电脑版）
+# shushu-web · DSH 通用版（Cordis 宿主）
 
-给**电脑版 DSH / Web** 用的版本：注册两个只读工具，让 agent 直接查本机数术资料库。
+适配 **DSH 通用宿主**（Desktop / Web / 社区版）的版本：注册两个只读工具，让 agent 直接查本机数术资料库。
 
 | 工具 | 作用 |
 |---|---|

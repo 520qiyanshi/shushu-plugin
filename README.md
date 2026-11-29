@@ -34,20 +34,32 @@ memory-kit/
 plugins/local-memory/ 手机端插件
 ```
 
-## 装到不同宿主
+## 适配不同 DSH 宿主
 
-| 宿主 | 怎么装 |
-|---|---|
-| **dsh-go 手机版** | 跑 `memory-restore-*.sh`（全套）；或 `bash install.sh` |
-| **电脑版 DSH / Web** | `dsh plugin --profile web add git+https://github.com/520qiyanshi/shushu-plugin.git#<commit>&path:/plugins/local-memory` |
-| **插件市场** | 添加索引 `https://raw.githubusercontent.com/520qiyanshi/shushu-plugin/master/index.json` |
+**按宿主提供的能力分两个包，不是按设备分。**
 
-> 手机端（dsh-go 原生）有胶囊、状态条、面板；电脑版只作为 bundle 安装，界面部分不显示——
-> 因为该插件的 UI 走的是 dsh-go 桥接协议。跨宿主的完整界面需另做 Cordis Web 插件。
+| 包 | 适配宿主 | 机制 | 能力 |
+|---|---|---|---|
+| `plugins/local-memory` | **dsh-go**（手机 App） | `dshGo` 清单 | 原生 UI：胶囊、状态条、面板 |
+| `plugins/web-memory` | **DSH 通用**（Desktop / Web / 社区版） | Cordis bundle | 注册 `shushu_search`、`shushu_read` 工具 |
 
-## 插件市场索引
+**为什么是两种形态**：宿主给的接口不一样。
 
-仓库根目录的 `index.json` 是 DSH 插件市场格式 1 的索引，已通过官方 `parseMarketIndex` 校验。
+- dsh-go 有桥接层（`ctx.dshGo`），能占 UI 座位 → 做成点按式
+- 通用 DSH 只给 tools/agent 接口 → 做成工具式，由模型自己检索
+
+**适配版本**：DSH 0.2.x（`engines: >=0.2.1-rc.2 <0.3.0-0`）
+
+```sh
+# dsh-go 宿主
+dsh plugin --profile web add ./local-memory-1.1.0.tgz
+
+# 通用 DSH 宿主
+dsh plugin --profile web add ./shushu-web-1.0.0.tgz
+
+# 从插件市场（自动识别宿主）
+# 索引：https://raw.githubusercontent.com/520qiyanshi/shushu-plugin/master/index.json
+```
 
 ## 数据在哪：AI 那边一个库，手机这边一个文件夹
 
