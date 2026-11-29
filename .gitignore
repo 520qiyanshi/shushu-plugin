@@ -1,0 +1,17 @@
+# 个人命例与占验记录：不入库
+memory/notes/命例*.md
+memory/notes/占验*.md
+memory/notes/conflict/
+memory/notes/contrib/
+
+# 原书文本：版权原因不入库
+shushu-txt/
+*.pdf
+*.doc
+*.docx
+*.tar.gz
+
+# 备份与运行时
+*.log
+node_modules/
+.DS_Store
