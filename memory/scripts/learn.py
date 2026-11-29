@@ -74,6 +74,30 @@ else:
         n = s["hit"] + s["miss"] + s["half"]
         rate = (s["hit"] + 0.5 * s["half"]) / n * 100
         lines.append(f"| {t} | {s['hit']} | {s['half']} | {s['miss']} | **{level(s)}** | {n} 例，折合命中 {rate:.0f}% |")
+    # 大类聚合：按「·」前归类
+    big = collections.defaultdict(lambda: {"hit":0,"miss":0,"half":0})
+    for t, v in stat.items():
+        k = t.split("·")[0]
+        for f in ("hit","miss","half"): big[k][f] += v[f]
+    # 分开：用户实战案例 vs 我自己断的
+    lines += ["", "### 按起断者分开", "", "| 起断者 | 例数 | 中 | 半 | 错 |", "|---|---|---|---|---|"]
+    by = collections.defaultdict(lambda: [0,0,0,0])
+    for r in rows:
+        v = r.get("判定","").strip()
+        if v in ("","待验"): continue
+        b = by[r.get("起断者","未知")]
+        b[0]+=1
+        if "半" in v: b[2]+=1
+        elif "中" in v: b[1]+=1
+        else: b[3]+=1
+    for k,v in by.items():
+        lines.append(f"| {k} | {v[0]} | {v[1]} | {v[2]} | {v[3]} |")
+    lines += ["", "> **用户起断的案例是学习材料，不是我的成绩。** 我只从里面学规律，不拿它充命中率。", ""]
+
+    lines += ["", "## 大类聚合", "", "| 大类 | 中 | 半 | 错 | 折合命中 |", "|---|---|---|---|---|"]
+    for k, v in sorted(big.items(), key=lambda x: -(x[1]["hit"]+x[1]["half"])):
+        n = v["hit"]+v["miss"]+v["half"]
+        lines.append(f"| {k} | {v['hit']} | {v['half']} | {v['miss']} | {(v['hit']+0.5*v['half'])/n*100:.0f}% |")
     lines += ["", "## 反例（这些断法在这些卦上没对）", ""]
     for t, s in stat.items():
         bad = [c for c in s["cases"] if "错" in c[1] or "半" in c[1]]

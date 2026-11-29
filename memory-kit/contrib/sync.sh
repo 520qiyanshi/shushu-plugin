@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# 把本地资料库同步到 GitHub 仓库（自动排除隐私与统计结论）
+set -euo pipefail
+REPO="${REPO:-/root/workspace/fish-shushu-repo}"
+M="${DSH_HOME:-$HOME/.dsh}/skills/memory"
+cd "$REPO"
+
+# 1. 清空 notes 后重拷（保持仓库与本地一致）
+rm -rf memory/notes
+mkdir -p memory/notes
+for f in "$M"/notes/*.md; do
+  b=$(basename "$f")
+  case "$b" in
+    命例*|占验*) continue ;;                      # 个人命盘与占验：永不上传
+    实战规律*|我的断法*|我的偏差*|案例复盘*) continue ;;  # 断法结论：不公开
+    规矩用户起断*|断法校准台账.md|自主学习报告.md|项目状态快照*) continue ;;  # 统计与内部状态
+  esac
+  cp "$f" memory/notes/
+done
+rm -rf memory/notes/pending memory/notes/conflict memory/notes/contrib
+cp "$M/index.md" memory/index.md
+
+# 2. 索引同步剔除
+for d in 命例 占验 实战规律 我的断法 我的偏差 案例复盘 规矩用户起断 断法校准台账 自主学习报告 项目状态快照; do
+  grep -v "$d" memory/index.md > memory/index.md.tmp && mv memory/index.md.tmp memory/index.md
+done
+
+# 3. 工具与插件
+cp "$M"/scripts/*.mjs "$M"/scripts/*.py memory/scripts/ 2>/dev/null || true
+cp /root/.dsh/memory-kit/*.sh memory-kit/ 2>/dev/null || true
+cp /root/.dsh/memory-kit/contrib/*.sh /root/.dsh/memory-kit/contrib/*.py memory-kit/contrib/ 2>/dev/null || true
+rm -rf plugins/local-memory && cp -r /root/.dsh/dsh-go/plugins/local-memory plugins/
+
+echo "同步完成：条目 $(ls memory/notes | wc -l) 条"
