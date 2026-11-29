@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "DSH 数术插件",
+    "en": "DSH Shushu"
+  },
+  "description": {
+    "zh": "六壬/八字知识库与记忆插件",
+    "en": "Divination knowledge vault for DSH"
+  },
+  "metadata": {
+    "categories": {
+      "shushu": {
+        "title": {
+          "zh": "数术",
+          "en": "Divination"
+        }
+      },
+      "memory": {
+        "title": {
+          "zh": "记忆",
+          "en": "Memory"
+        }
+      }
+    },
+    "labels": {
+      "dsh-go": {
+        "title": {
+          "zh": "dsh-go 原生",
+          "en": "dsh-go native"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "local-memory",
+      "title": {
+        "zh": "DSH 数术插件",
+        "en": "DSH Shushu"
+      },
+      "description": {
+        "zh": "把数术资料库的条目列在输入框上方，点一条插进对话；配合同名 memory 技能与断法校准机制。",
+        "en": "List vault entries above the composer; tap one to insert it into the chat."
+      },
+      "author": "520qiyanshi",
+      "homepage": "https://github.com/520qiyanshi/shushu-plugin",
+      "repository": {
+        "url": "https://github.com/520qiyanshi/shushu-plugin",
+        "directory": "plugins/local-memory"
+      },
+      "metadata": {
+        "category": "shushu",
+        "keywords": [
+          "数术",
+          "六壬",
+          "八字",
+          "记忆",
+          "memory",
+          "占卜"
+        ],
+        "labels": [
+          "dsh-go"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1795968000,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/520qiyanshi/shushu-plugin",
+            "commit": "9a6a1e621451bb9a9bcf49f419d24e6e6a92e504",
+            "path": "plugins/local-memory"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}

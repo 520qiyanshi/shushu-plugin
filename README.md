@@ -34,6 +34,21 @@ memory-kit/
 plugins/local-memory/ 手机端插件
 ```
 
+## 装到不同宿主
+
+| 宿主 | 怎么装 |
+|---|---|
+| **dsh-go 手机版** | 跑 `memory-restore-*.sh`（全套）；或 `bash install.sh` |
+| **电脑版 DSH / Web** | `dsh plugin --profile web add git+https://github.com/520qiyanshi/shushu-plugin.git#<commit>&path:/plugins/local-memory` |
+| **插件市场** | 添加索引 `https://raw.githubusercontent.com/520qiyanshi/shushu-plugin/master/index.json` |
+
+> 手机端（dsh-go 原生）有胶囊、状态条、面板；电脑版只作为 bundle 安装，界面部分不显示——
+> 因为该插件的 UI 走的是 dsh-go 桥接协议。跨宿主的完整界面需另做 Cordis Web 插件。
+
+## 插件市场索引
+
+仓库根目录的 `index.json` 是 DSH 插件市场格式 1 的索引，已通过官方 `parseMarketIndex` 校验。
+
 ## 快速开始
 
 ### 装
