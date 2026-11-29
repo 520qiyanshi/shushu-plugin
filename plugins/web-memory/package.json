@@ -1,0 +1,27 @@
+{
+  "name": "shushu-web",
+  "version": "1.0.0",
+  "description": "DSH 数术插件（电脑版）：让 agent 直接检索数术资料库条目。Desktop/Web tool plugin for the Shushu vault.",
+  "type": "module",
+  "main": "lib/index.js",
+  "author": "520qiyanshi",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "shushu",
+    "liuren",
+    "bazi",
+    "memory"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.1"
+  }
+}
