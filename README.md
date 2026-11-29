@@ -61,6 +61,12 @@ dsh plugin --profile web add ./shushu-web-1.0.0.tgz
 # 索引：https://raw.githubusercontent.com/520qiyanshi/shushu-plugin/master/index.json
 ```
 
+## 公版古籍原文
+
+`classics/` 里放了 **21 种公版六壬古籍原文**（OCR 文本，可能有错字，仅供检索）。
+
+只收古人原文，不收任何现代整理本、白话译注、图解本。详见 [classics/README.md](classics/README.md)。
+
 ## 数据在哪：AI 那边一个库，手机这边一个文件夹
 
 分两处，别搞混：
