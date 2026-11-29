@@ -1,0 +1,50 @@
+name: 断卦反馈
+description: 指出某次断卦的结果（对/半中/错），用于校准断法
+title: "[反馈] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: "**先看 [FEEDBACK.md](../blob/master/FEEDBACK.md)**。断偏了的反馈比断对了的更有价值。"
+  - type: textarea
+    id: chart
+    attributes:
+      label: 课式 / 八字
+      description: 六壬直接贴起课软件导出的原文；八字贴四柱
+      placeholder: "2026年11月29日 14时43分\n丙午 己亥 丁未 丁未\n甲辰旬 寅卯空 月将：寅"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 所问何事
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: 当时的断语
+      description: 尽量写出用了哪些断法
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际结果
+      description: 如实写，没发生的也写
+    validations:
+      required: true
+  - type: dropdown
+    id: hit
+    attributes:
+      label: 判定
+      options: ["中", "半中", "错"]
+    validations:
+      required: true
+  - type: dropdown
+    id: bias
+    attributes:
+      label: 偏在哪
+      options: ["课体判错", "取象错", "应期算错", "吉凶定反", "信息不足", "纯运气"]
+    validations:
+      required: false
