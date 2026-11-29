@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # 生成记忆库 + 插件的完整备份包，并打包成一个自解压恢复文件。
-# 用法：bash backup.sh [输出目录]  默认存到 /storage/emulated/0/大肥鱼数术记忆
+# 用法：bash backup.sh [输出目录]  默认存到 /storage/emulated/0/数术资料记忆
 set -euo pipefail
 
 DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VAULT="${MEMORY_VAULT:-/storage/emulated/0/大肥鱼数术记忆}"
+VAULT="${MEMORY_VAULT:-/storage/emulated/0/数术资料记忆}"
 if [ -d "$VAULT" ] && touch "$VAULT/.w" 2>/dev/null; then rm -f "$VAULT/.w"; else VAULT="$KIT/dist"; fi
 OUT="${1:-$VAULT}"
 STAMP="$(date +%Y%m%d-%H%M%S)"

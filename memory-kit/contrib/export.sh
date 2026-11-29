@@ -3,7 +3,7 @@
 set -euo pipefail
 DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
 M="$DSH_HOME/skills/memory"
-VAULT="/storage/emulated/0/大肥鱼数术记忆"
+VAULT="/storage/emulated/0/数术资料记忆"
 OUT="$VAULT/contrib"
 STAMP=$(date +%Y%m%d-%H%M)
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -32,7 +32,7 @@ python3 "$KIT/add_sig.py" "$WORK"/memory/notes/*.md
 find "$WORK" -name '*.md' -exec sed -i -E 's/1[3-9][0-9]{9}/[手机号]/g; s/(微信|QQ)[:：]?[A-Za-z0-9_-]{5,}/[联系方式]/g' {} +
 
 cat > "$WORK/贡献说明.txt" <<'TXT'
-大肥鱼数术记忆 · 贡献包
+数术资料记忆 · 贡献包
 内容：知识条目（断法/书目/方法/台账），不含个人命盘与个案。
 提交方式：把本 tar.gz 发回维护者，或提 PR。
 TXT

@@ -44,7 +44,7 @@ bash memory-restore-YYYYMMDD-HHMM.sh
 
 它会自动：
 
-- 建备份文件夹 `/storage/emulated/0/大肥鱼数术记忆`
+- 建备份文件夹 `/storage/emulated/0/数术资料记忆`
 - 配资料库到 `~/.dsh/skills/memory`
 - 装 `local-memory` 插件
 - 写全局规则

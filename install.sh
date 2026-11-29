@@ -3,7 +3,7 @@
 set -euo pipefail
 DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VAULT="/storage/emulated/0/大肥鱼数术记忆"
+VAULT="/storage/emulated/0/数术资料记忆"
 
 echo "→ 安装到 $DSH_HOME"
 mkdir -p "$DSH_HOME/skills/memory/notes" "$DSH_HOME/dsh-go/plugins" "$VAULT"

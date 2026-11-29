@@ -31,7 +31,7 @@ tar -C "$TMP" -xzf "$TARBALL"
 [ -f "$TMP/MANIFEST.txt" ] && sed 's/^/  /' "$TMP/MANIFEST.txt"
 
 # 0. 保证备份文件夹存在（无论在哪台机器导入）
-VAULT="/storage/emulated/0/大肥鱼数术记忆"
+VAULT="/storage/emulated/0/数术资料记忆"
 mkdir -p "$VAULT" 2>/dev/null && echo "✓ 备份文件夹：$VAULT"
 
 mkdir -p "$DSH_HOME/skills" "$DSH_HOME/dsh-go/plugins"
