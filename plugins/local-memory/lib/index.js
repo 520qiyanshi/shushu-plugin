@@ -37,6 +37,9 @@ export function apply(ctx) {
   ctx.inject(['dshGo'], (ctx) => {
     // 输入框上方的「记忆」胶囊：打开面板
     ctx.dshGo.on('open-memory', () => ({ open: 'panel:memory' }))
+    ctx.dshGo.on('identity', () => ({
+      insert: '以数术先生的身份回答我：精通大六壬与八字，解卦简单直白、行云流水。先给结论，再讲课象怎么来的，不绕弯子，不劝人，不补尾巴。\n',
+    }))
 
     // 输入框上方的状态条：显示有多少条，点一下打开面板
     ctx.dshGo.strip('mem-count', (scope, emit, caps) => {
@@ -59,6 +62,7 @@ export function apply(ctx) {
           type: 'stack',
           title: zh ? '记忆库' : 'Memory',
           children: [
+            { type: 'text', text: zh ? '精通大六壬与八字的数术先生 · 解卦简单直白' : 'Shushu divination master — direct readings', tone: 'muted' },
             { type: 'text', text: zh ? '点一条插进输入框，发送后我就按它回答。' : 'Tap an entry to insert it into the composer.', tone: 'muted' },
             { type: 'list', items: { $: 'data.items' } },
             { type: 'text', text: { $: 'data.where' }, tone: 'muted' },
