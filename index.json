@@ -34,7 +34,7 @@
   },
   "plugins": [
     {
-      "name": "dsh-shushu",
+      "name": "local-memory",
       "title": {
         "zh": "DSH 数术插件",
         "en": "DSH Shushu"
@@ -47,7 +47,7 @@
       "homepage": "https://github.com/520qiyanshi/shushu-plugin",
       "repository": {
         "url": "https://github.com/520qiyanshi/shushu-plugin",
-        "directory": "plugins/dsh-shushu"
+        "directory": "plugins/local-memory"
       },
       "metadata": {
         "category": "shushu",
@@ -71,7 +71,7 @@
             "type": "git",
             "url": "https://github.com/520qiyanshi/shushu-plugin",
             "commit": "9a6a1e621451bb9a9bcf49f419d24e6e6a92e504",
-            "path": "plugins/dsh-shushu"
+            "path": "plugins/local-memory"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0-0"
