@@ -5,7 +5,6 @@ memory/notes/conflict/
 memory/notes/contrib/
 
 # 原书文本：版权原因不入库
-shushu-txt/
 *.pdf
 *.doc
 *.docx
