@@ -21,10 +21,10 @@ cp "$ROOT"/memory/scripts/* "$DSH_HOME/skills/memory/scripts/" 2>/dev/null || {
 echo "✓ 新增条目 $n 条"
 
 # 2. 插件
-rm -rf "$DSH_HOME/dsh-go/plugins/local-memory"
-cp -r "$ROOT/plugins/local-memory" "$DSH_HOME/dsh-go/plugins/"
+rm -rf "$DSH_HOME/dsh-go/plugins/dsh-shushu"
+cp -r "$ROOT/plugins/dsh-shushu" "$DSH_HOME/dsh-go/plugins/"
 if command -v dsh >/dev/null 2>&1; then
-  dsh plugin --profile web add "$DSH_HOME/dsh-go/plugins/local-memory" >/dev/null 2>&1 \
+  dsh plugin --profile web add "$DSH_HOME/dsh-go/plugins/dsh-shushu" >/dev/null 2>&1 \
     && echo "✓ 插件已安装" || echo "！插件目录已放好，请在 App 里手动添加"
 fi
 
