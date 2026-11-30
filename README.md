@@ -84,7 +84,7 @@
 │   ├── restore.sh       恢复 / 新机安装
 │   └── contrib/         导出 · 审核 · 合并 · 同步
 └── plugins/
-    ├── local-memory/    dsh-go 原生
+    ├── dsh-shushu/      dsh-go 原生
     └── web-memory/      通用 Cordis
 ```
 
@@ -122,7 +122,7 @@ EOF
 <table>
 <tr><th>包</th><th>宿主</th><th>机制</th></tr>
 <tr>
-<td><code>local-memory</code></td>
+<td><code>dsh-shushu</code></td>
 <td>dsh-go（手机 App）</td>
 <td><code>dshGo</code> 清单 → 胶囊 · 状态条 · 面板</td>
 </tr>
