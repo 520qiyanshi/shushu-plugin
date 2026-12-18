@@ -65,7 +65,7 @@
       },
       "versions": [
         {
-          "version": "1.4.0",
+          "version": "1.4.1",
           "publishTimestamp": 1795968000,
           "source": {
             "type": "git",
@@ -74,7 +74,7 @@
             "path": "plugins/local-memory"
           },
           "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
           }
         }
       ]

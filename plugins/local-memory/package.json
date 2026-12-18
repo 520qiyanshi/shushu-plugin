@@ -1,6 +1,6 @@
 {
   "name": "local-memory",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "数术插件：六壬与八字知识库。输入框上方点条目插进对话，配合同名技能断课。Shushu divination vault for dsh-go.",
   "private": false,
   "type": "module",
@@ -28,7 +28,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
   },
   "dshGo": {
     "v": 1,
